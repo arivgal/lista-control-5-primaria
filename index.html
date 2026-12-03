@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Lista de control · 5.º de Primaria</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#182538;font:16px system-ui,sans-serif}main{max-width:640px;margin:auto;padding:20px 12px 32px}h1{font-size:clamp(26px,7vw,34px);margin:0}p{margin:6px 0 16px;color:#42536a}table{width:100%;border-collapse:separate;border-spacing:0;background:white;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:0 10px;border-bottom:1px solid #dce4ee}thead th{background:#203a58;color:white;height:44px;font-size:14px}tbody th{font-weight:600}tbody tr:nth-child(even){background:#f8fafc}.check{text-align:center;padding:0;width:74px}label{min-height:44px;display:grid;place-items:center;cursor:pointer}input{width:22px;height:22px;margin:0;accent-color:#196651;cursor:pointer}td:has(input:checked){background:#e2f2eb}#status{font-size:14px}
+</style>
+<main><h1>Lista de control</h1><p>5.º de Primaria</p><p id="status" role="status">Las marcas se guardan en este navegador.</p>
+<table aria-label="Lista de control de 5.º de Primaria"><thead><tr><th scope="col">N.º</th><th scope="col">Alumno/a</th><th class="check" scope="col">Permiso</th><th class="check" scope="col">Asiste</th></tr></thead><tbody></tbody></table></main>
+<script>
+const names = 'Rafa Erick Soufiane Jannat Luisfe Quique Rafi Javi Álvaro Jorge Alejandro Rocío Valentina Mikel Javier Diana Indira Lissett Marina Eliel Jade'.split(' ');
+const body = document.querySelector('tbody');
+const showStorageError = () => {
+  document.querySelector('#status').textContent = 'Este navegador no permite guardar las marcas.';
+};
+names.forEach((name, index) => {
+  const number = index + 1;
+  const row = body.insertRow();
+  row.innerHTML = '<td></td><th scope="row"></th>';
+  row.cells[0].textContent = number;
+  row.cells[1].textContent = name;
+  for (const item of ['Permiso', 'Asiste']) {
+    const cell = row.insertCell();
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    const key = 'lista-control-5-primaria:' + number + ':' + item;
+    cell.className = 'check';
+    box.type = 'checkbox';
+    box.setAttribute('aria-label', item + ' de ' + name);
+    try { box.checked = localStorage.getItem(key) === '1'; }
+    catch { showStorageError(); }
+    box.addEventListener('change', () => {
+      try { localStorage.setItem(key, box.checked ? '1' : '0'); }
+      catch { showStorageError(); }
+    });
+    label.append(box);
+    cell.append(label);
+  }
+});
+</script></html>
